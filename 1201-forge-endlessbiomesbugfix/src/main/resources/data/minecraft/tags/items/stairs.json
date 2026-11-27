@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "endlessbiomes:arkan_stairs",
+    "endlessbiomes:arkan_brick_stairs",
+    "endlessbiomes:penumbra_stairs",
+    "endlessbiomes:twisted_stairs"
+  ]
+}

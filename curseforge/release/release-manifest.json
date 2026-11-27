@@ -1,0 +1,30 @@
+{
+  "files": [
+    {
+      "minecraft": "1.20.1",
+      "artifact": "E:\\模组\\发cf的模组\\AAA-MCR bug 修复\\无尽群系bug修复\\1201-forge-endlessbiomesbugfix\\build\\libs\\endlessbiomesbugfix-1.20.1-forge-1.0.0.jar",
+      "sha256": "3a4cca1571640ec27b9719109bebb11b23f18853c00e5edb2fb3960db39384a8",
+      "metadata": {
+        "changelog": "## 1.0.0\n\nInitial release of **Endless Biomes Bug Fixes** (125 Mixins, 57 datapack overrides, and 6 top-priority client resource overrides; configurable via `endlessbiomesbugfix-common.toml` & `endlessbiomesbugfix-client.toml`).\n\n- **Critical Gameplay & Stability Fixes**:\n  - Fixed **Hex + Milk permanent `0:00` infinite loop**: drinking milk now cleanly halves active Hex durations, removes `<= 1 tick` remnants, and cleans legacy persisted `*Ticks` NBT keys on login/death; fixed `/hexclear` wiping positive buffs.\n  - Fixed **Hex of Perplexion** item duplication, item loss, and non-player `IndexOutOfBoundsException` crashes via atomic server-side slot swaps and container syncing.\n  - Fixed **End Altar / Void Bottle** dimension transfers sending fake `WIN_GAME` packets and replaced the 587,520-block synchronous altar search with a fast chunk-section scan + safe fallback landing platform.\n  - Eliminated **9 dedicated-server `Minecraft.getInstance()` crashes**, guarded `LoadedCoreItem#isFoil` against null players, and fixed Shiftling & `Vwooping` `ServerPlayer` double-offset teleport desyncs.\n  - Fixed Battle Frisbee shield-deflect duplication, ownerless deletion, static `PROJECTILE_ITEM` corruption, arrow-count underflow, missing lifetime caps, Frisboom double explosions, Penumbral Spring Pad downward slam, Shared Pain recursion/kill-stealing, Hex of Truth invisible Void Rise guide particles & Void Air bottling erasing the whole effect, 64-bit world seed truncation freezing Void Rise chance at `0`, and Anklor Flesh's `8.0F` saturation typo (`-> 0.8F`, configurable).\n- **Performance & Mod Compatibility**:\n  - Eliminated server-side `VoidGustRises` 48,000-block/tick checks, `BlockTickerEntity` 262,144-block scans, `RadonBlock` sorted full-entity scans, `AltarPodiumSpawn`/`ArkanRuinSpawn` infinite 10-tick self-scheduling, `RuinousAltar` `sendBlockUpdated` floods, and `workQueue` delayed-task leaks.\n  - Fixed 4 `MobCategory` misassignments and converged 10 entities from `64–96` chunk tracking ranges down to standard `6–10` chunks.\n  - Hardened Endless Biomes' End Biomes injector (thread safety, reflection caching, duplicate weight guards, null `LevelStem` checks, safer surface-rule merging) for better compatibility with `TheEndBiomeSource`-based End mods.\n  - Replaced hardcoded `PickaxeItem` / `AxeItem` / `Items.SHEARS` checks with standard tags and `ToolActions`, added `MapColor` to all 89 `MapColor.NONE` blocks, fixed 8 wooden blocks leaking light and 6 buttons/pressure plates missing `noCollission`, repaired `arkan_wall_recipe_1`, migrated hardcoded block/entity drops to JSON loot tables (with Looting & Shears support), and added 34 missing tags.\n- **Worldgen, Rendering & Localization**:\n  - Added 3×3 `WorldGenRegion` bounding-box clamping and safe template loading to `StructureFeature` and altar/ruin placement; stopped `ArkanBungle` `NaN` holes and `high_slipstone_spawning` from carving through End Cities; cleaned deleted blocks from `slipstone_ruins.nbt`.\n  - Fixed `HexTruthOverlay` 11 GL state leaks, `ModelSentinel` frozen fists, `ModelAnklorNewNew` tail axis, frisbee projectile spin, emissive `RenderType` caching, broken custom models (`reachingmarula.json`, `penumbra_door.json`), `enchant.endlessbiomes.*.desc` key typos, and 45+ hardcoded English tooltips (`en_us` / `zh_cn`).\n\n---\n\n## 版本 1.0.0\n\n**Endless Biomes Bug Fixes（无尽群系 Bug 修复）** 首个正式发布版本（共含 125 个 Mixin、57 个数据包覆写文件与 6 个顶层客户端资源覆写文件，支持在 `endlessbiomesbugfix-common.toml` 与 `endlessbiomesbugfix-client.toml` 中按模块开关）。\n\n- **严重玩法与稳定性修复**：\n  - 彻底根治 **喝牛奶后诅咒永久卡在 `0:00` 无限复发** 的死循环：喝奶精准减半持续时间、清除 `<= 1 tick` 残留，并在登录/死亡时自动清理旧存档遗留 `*Ticks` 键；修复 `/hexclear` 误清正面 Buff。\n  - 彻底根治 **困惑诅咒（Hex of Perplexion）** 物品复制、吞物及非玩家越界崩溃，改为纯服务端原子换格并同步背包。\n  - 修复 **末地祭坛/虚空瓶切维**误发 `WIN_GAME` 触发终末之诗的问题，将单刻 587,520 格同步扫描重构为基于区块段标记的极速搜索与安全落脚平台。\n  - 修复 **9 处物理专用服 `Minecraft.getInstance()` 崩溃**、`LoadedCoreItem#isFoil` 空玩家崩溃，以及位移灵与 `Vwooping` 附魔的 `ServerPlayer` 二次偏移传送错位。\n  - 修复战斗飞盘盾反刷盘/无主吞盘/静态单例污染/插箭计数下溢/无飞行寿命上限、爆裂飞盘二次连爆、半影弹簧垫高空反向猛砸、共享之痛反伤递归与抢击杀、真理诅咒引导粒子不显示与装瓶清空整段效果、64 位种子截断致虚空涌动概率恒为 `0`，以及安克洛肉饱和度错填 `8.0F`（修正为 `0.8F`，可配置）。\n- **性能优化与模组兼容**：\n  - 消除虚空风暴服务端每刻 48,000 次空跑、`BlockTickerEntity` 262,144 格扫描、氡块全实体排序扫描、2 个占位块 10 tick 永久自调度、破败祭坛 `sendBlockUpdated` 泛洪与 `workQueue` 延迟队列泄漏。\n  - 修正 4 种实体 `MobCategory` 错配，并将 10 种实体的 `64~96` 区块追踪半径收敛至标准的 `6~10` 区块。\n  - 加固原模组内置 End Biomes 群系插件的并发安全、反射缓存、重复权重、空 `LevelStem` 判空与地表规则合并，改善与其它基于 `TheEndBiomeSource` 的末地群系模组共存稳定性。\n  - 将 `Vwooper`/原木去皮/南瓜雕刻中的硬编码工具判断改为标准标签与 `ToolActions`；为全部 89 个缺失 `MapColor` 的方块补齐地图色；修复 8 个木质方块漏光与 6 个按钮/压力板碰撞箱；修复 `arkan_wall_recipe_1` 错出半砖；迁入支持抢夺与剪刀的标准 JSON 战利品表并补齐 34 组缺失标签。\n- **世界生成、渲染与本地化**：\n  - 为 `StructureFeature` 及祭坛/遗迹放置补充 3×3 `WorldGenRegion` 裁剪框与安全模板加载，阻止 `ArkanBungle` `NaN` 与 `high_slipstone_spawning` 破坏末地城，清理 `slipstone_ruins.nbt` 残留已删方块。\n  - 修复真理诅咒 HUD 覆盖层 11 处 GL 状态泄漏、哨兵双拳僵死、安克洛摆尾轴错误、飞盘投射物不旋转、发光层每帧新建 `RenderType`、`reachingmarula.json` 与 `penumbra_door.json` 模型报错、附魔描述键名拼写错误，以及 45+ 处硬编码英文提示（内置中英双语）。",
+        "changelogType": "markdown",
+        "displayName": "1.20.1-Forge-Endless Biomes Bug Fixes-1.0.0",
+        "gameVersions": [
+          9990,
+          7498,
+          8326,
+          9638,
+          9639
+        ],
+        "releaseType": "release",
+        "relations": {
+          "projects": [
+            {
+              "slug": "endless-biomes",
+              "type": "requiredDependency"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

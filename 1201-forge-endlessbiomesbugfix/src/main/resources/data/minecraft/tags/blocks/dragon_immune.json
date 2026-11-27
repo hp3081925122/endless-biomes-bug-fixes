@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "endlessbiomes:resistive_obsidian",
+    "endlessbiomes:shattered_obsidian",
+    "endlessbiomes:resistive_arkan",
+    "endlessbiomes:end_altar",
+    "endlessbiomes:ruinous_altar"
+  ]
+}

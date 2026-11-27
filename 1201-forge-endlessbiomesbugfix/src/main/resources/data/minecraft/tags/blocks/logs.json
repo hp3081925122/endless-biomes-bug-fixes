@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    "endlessbiomes:stripped_twisted_stem",
+    "endlessbiomes:stripped_penumbra_stem",
+    "endlessbiomes:twisted_hyphae",
+    "endlessbiomes:stripped_twisted_hyphae",
+    "endlessbiomes:penumbra_hyphae",
+    "endlessbiomes:stripped_penumbra_hyphae"
+  ]
+}

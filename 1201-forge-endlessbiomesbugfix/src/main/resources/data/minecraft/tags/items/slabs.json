@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "endlessbiomes:arkan_slab",
+    "endlessbiomes:arkan_brick_slab",
+    "endlessbiomes:penumbra_slab",
+    "endlessbiomes:twisted_slab"
+  ]
+}

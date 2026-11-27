@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "aaa",
+    "aaa"
+  ],
+  "key": {
+    "a": {
+      "item": "endlessbiomes:arkan"
+    }
+  },
+  "result": {
+    "item": "endlessbiomes:arkan_wall",
+    "count": 6
+  }
+}
